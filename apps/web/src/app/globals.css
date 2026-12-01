@@ -103,6 +103,9 @@ main { flex: 1; }
 /* The name is the card's only link; stretch it so the whole card is the thumb target. */
 .card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
 .card:hover h3 a { text-decoration: underline; }
+/* The whole card is the target, so the keyboard focus ring goes around the whole card. */
+.card h3 a:focus-visible { outline: none; }
+.card:has(h3 a:focus-visible) { outline: 3px solid var(--chili); outline-offset: 2px; }
 .card p { font-size: 0.9375rem; color: var(--ink-2); overflow-wrap: anywhere; }
 .plate { width: 64px; height: 64px; display: block; }
 
