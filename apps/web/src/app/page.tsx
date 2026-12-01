@@ -37,7 +37,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
   const demo = DEMO_PLACES.slice(0, 3);
 
   return (
-    <div className="search">
+    <div className={places ? "search" : "search solo"}>
       <div className="panel">
         <h1>วันนี้กินอะไรดีในอีสาน</h1>
         <form action="/" role="search">

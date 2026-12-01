@@ -45,7 +45,7 @@ button, input, select { font: inherit; color: inherit; }
 
 /* Header and footer */
 .site { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.5rem 1rem; background: var(--plate); border-bottom: 1px solid var(--rim-soft); }
-.wordmark { font-family: var(--font-sign), sans-serif; font-size: 1.5rem; line-height: 1.2; text-decoration: none; color: var(--rim); }
+.wordmark { font-family: var(--font-sign), sans-serif; font-size: 1.5rem; line-height: 1.2; text-decoration: none; color: var(--rim); min-height: 44px; display: inline-flex; align-items: center; }
 .site nav { display: flex; }
 .site nav a { padding: 0.5rem; min-height: 44px; white-space: nowrap; display: grid; place-items: center; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 0.9375rem; }
 .site nav a:hover { background: var(--rim-wash); }
@@ -64,7 +64,7 @@ main { flex: 1; }
 .field:hover { border-color: var(--rim); }
 .field::placeholder { color: #5b6885; opacity: 1; }
 .chips { display: flex; gap: 0.5rem; overflow-x: auto; padding: 2px 2px 0.5rem; scrollbar-width: thin; }
-.chip { flex: none; min-height: 40px; padding: 0 0.875rem; border-radius: 999px; border: 1.5px solid var(--rim-soft); background: var(--plate); text-decoration: none; display: inline-flex; align-items: center; font-size: 0.9375rem; cursor: pointer; }
+.chip { flex: none; min-height: 44px; padding: 0 0.875rem; border-radius: 999px; border: 1.5px solid var(--rim-soft); background: var(--plate); text-decoration: none; display: inline-flex; align-items: center; font-size: 0.9375rem; cursor: pointer; }
 .chip:hover { border-color: var(--rim); }
 .chip[aria-current="true"] { background: var(--rim); border-color: var(--rim); color: #fff; }
 .badge { display: inline-block; padding: 0.0625rem 0.625rem; border-radius: 999px; background: var(--turmeric); color: var(--ink); font-weight: 600; font-size: 0.875rem; }
@@ -94,12 +94,15 @@ main { flex: 1; }
   .pin[aria-pressed="true"]::after { scale: 1.6; }
 }
 
-.card { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0.875rem; padding: 0.75rem; background: var(--plate); border: 1px solid var(--rim-soft); border-radius: var(--radius); }
+.card { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0.875rem; padding: 0.75rem; background: var(--plate); border: 1px solid var(--rim-soft); border-radius: var(--radius); }
 .card:hover { border-color: var(--rim); }
 .card:focus-within { border-color: var(--chili); }
 .card h3 { font-size: 1.0625rem; overflow-wrap: anywhere; }
 .card h3 a { text-decoration: none; color: var(--ink); }
 .card h3 a:hover { text-decoration: underline; }
+/* The name is the card's only link; stretch it so the whole card is the thumb target. */
+.card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.card:hover h3 a { text-decoration: underline; }
 .card p { font-size: 0.9375rem; color: var(--ink-2); overflow-wrap: anywhere; }
 .plate { width: 64px; height: 64px; display: block; }
 
@@ -126,6 +129,8 @@ main { flex: 1; }
   .wordmark { font-size: 1.75rem; }
   .site nav a { padding-inline: 0.75rem; }
   .search { grid-template-columns: 440px minmax(0, 1fr); align-items: start; }
+  /* No results means no map column: centre the panel instead of leaving the right half empty. */
+  .search.solo { grid-template-columns: minmax(0, 44rem); justify-content: center; }
   .search .panel { padding: 1.25rem 1.5rem 2rem; }
   .search .map { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 0; height: calc(100dvh - 3.85rem); }
   .search .map + .panel { padding-top: 0; }

@@ -7,6 +7,17 @@ import type { Place } from "@/lib/contracts";
 const STYLE = process.env.NEXT_PUBLIC_MAP_STYLE || "https://tiles.openfreemap.org/styles/liberty";
 const ISAN: LngLatBoundsLike = [[100.8, 14.0], [105.7, 18.5]];
 const WIDE = "(min-width: 960px)"; // same breakpoint as globals.css
+// The page is lang="th"; maplibre's control labels default to English.
+const LOCALE = {
+  "AttributionControl.ToggleAttribution": "แสดงหรือซ่อนที่มาของแผนที่",
+  "AttributionControl.MapFeedback": "แจ้งปัญหาแผนที่",
+  "LogoControl.Title": "โลโก้ MapLibre",
+  "Map.Title": "แผนที่",
+  "Marker.Title": "หมุดร้าน",
+  "NavigationControl.ResetBearing": "หันแผนที่ไปทางเหนือ",
+  "NavigationControl.ZoomIn": "ขยายแผนที่",
+  "NavigationControl.ZoomOut": "ย่อแผนที่",
+};
 export type Bounds = [west: number, south: number, east: number, north: number];
 
 interface Props {
@@ -55,7 +66,7 @@ export function PlaceMap({ places, selected = null, onSelect, onMove, label, chi
         if (disposed || !box.current) return;
         if (!document.createElement("canvas").getContext("webgl2")) throw new Error("no webgl2");
         maplibre.setWorkerUrl(new URL("/maplibre/maplibre-gl-worker.mjs", location.href).href);
-        created = new maplibre.Map({ container: box.current, style: STYLE, bounds: ISAN, attributionControl: { compact: true } });
+        created = new maplibre.Map({ container: box.current, style: STYLE, bounds: ISAN, attributionControl: { compact: true }, locale: LOCALE });
         created.addControl(new maplibre.NavigationControl({ showCompass: false }), "bottom-right");
         created.on("moveend", (event) => {
           if (!event.originalEvent || !created) return;
